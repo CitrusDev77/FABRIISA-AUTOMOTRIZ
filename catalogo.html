@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | FABRIISA AUTOMOTRIZ</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Estilos para el control de cantidad en el catálogo */
+        .product-quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 0 5px;
+        }
+
+        .product-quantity-control label {
+            font-size: 0.9rem;
+            color: var(--color-plata-detalles);
+        }
+
+        .product-qty {
+            width: 60px; /* Ancho fijo para el input de cantidad */
+            padding: 5px;
+            text-align: center;
+            border: 1px solid var(--color-gris-oscuro);
+            border-radius: 4px;
+            background-color: #1a1a1a;
+            color: var(--color-texto-principal); 
+            font-size: 1rem;
+        }
+        /* Ocultar las flechas de control */
+        .product-qty::-webkit-outer-spin-button,
+        .product-qty::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+    
+</head>
+<body class="page-catalogo">
+
+    <header class="main-header">
+        <nav class="main-nav container">
+            <h1 class="logo">
+                <a href="index.html">
+                    <img src="/recursos/logo2.png" alt="Logo de Tu Marca Repuestos" class="logo-img">
+                </a>
+            </h1>
+            <ul class="nav-links">
+                <li><a href="catalogo.html" class="nav-link-active">Catálogo</a></li>
+                <li><a href="ofertas.html" class="nav-link-red">OFERTAS</a></li>
+                <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="catalogo-section">
+        <div class="container main-content-card">
+            <h2 class="section-title">Encuentra tu <span class="text-red">Repuesto</span></h2>
+
+            <div class="filter-controls">
+                <button class="btn-brand-filter active" data-filter="all">Todos</button>
+                <button class="btn-brand-filter" data-filter="bosch">BOSCH</button>
+                <button class="btn-brand-filter" data-filter="osram">OSRAM</button>
+                <button class="btn-brand-filter" data-filter="lys">LYS</button>
+                <button class="btn-brand-filter" data-filter="narva">NARVA</button>
+                <button class="btn-brand-filter" data-filter="ngk">NGK</button>
+                <button class="btn-brand-filter" data-filter="abro">ABRO</button>
+                <button class="btn-brand-filter" data-filter="vistony">VISTONY</button>
+                <button class="btn-brand-filter" data-filter="best">BEST</button>
+                <button class="btn-brand-filter" data-filter="victor-reinz">VICTOR REINZ</button>
+                <button class="btn-brand-filter" data-filter="taiwan">TAIWAN CARSHOP</button>
+                <button class="btn-brand-filter" data-filter="koshiwa">KOSHIWA</button>
+                <button class="btn-brand-filter" data-filter="susuki">SUSUKI</button>
+                <button class="btn-brand-filter" data-filter="LED">LED</button>
+                <button class="btn-brand-filter" data-filter="genérico">OTROS</button>
+            </div>
+
+            <div class="offer-grid">
+
+                <div class="offer-card" data-marca="osram">
+                    <img src="/Productos/FOCO LED OSRAM.png" alt="OSRAM COOL BLUE LED" class="product-img">
+                    <h3 class="product-name">COOL BLUE CROOS LED - OSRAM</h3>
+                    <p class="product-desc">Foco LED de alta intensidad para luz blanca fría.</p>
+                    <div class="product-quantity-control"><label for="qty-1">Cantidad:</label><input type="number" id="qty-1" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('COOL BLUE CROOS LED - OSRAM', 'Foco LED de alta intensidad para luz blanca fría.', 'qty-1')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="osram">
+                    <img src="/Productos/foco H7 12V.png" alt="FOCO OSRAM H7" class="product-img">
+                    <h3 class="product-name">FOCO H7 12V - OSRAM</h3>
+                    <p class="product-desc">Foco halógeno H7 de 12V para luces principales.</p>
+                    <div class="product-quantity-control"><label for="qty-2">Cantidad:</label><input type="number" id="qty-2" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO H7 12V - OSRAM', 'Foco halógeno H7 de 12V para luces principales.', 'qty-2')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="osram">
+                    <img src="/Productos/FOCOS OSRAM.png" alt="OSRAM FOCOS" class="product-img">
+                    <h3 class="product-name">FOCOS Varios - OSRAM</h3>
+                    <p class="product-desc">Variedad de focos y bombillos para diferentes usos (W5W, P21W, etc.).</p>
+                    <div class="product-quantity-control"><label for="qty-3">Cantidad:</label><input type="number" id="qty-3" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCOS Varios - OSRAM', 'Variedad de focos y bombillos para diferentes usos (W5W, P21W, etc.).', 'qty-3')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/FILTRO PETROLEO - BOSCH.png" alt="BOSCH FILTRO DIESEL" class="product-img">
+                    <h3 class="product-name">FILTRO DE PETROLEO (Diésel) - BOSCH</h3>
+                    <p class="product-desc">Filtro universal para motores diésel. Alta eficiencia.</p>
+                    <div class="product-quantity-control"><label for="qty-4">Cantidad:</label><input type="number" id="qty-4" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE PETROLEO (Diésel) - BOSCH', 'Filtro universal para motores diésel. Alta eficiencia.', 'qty-4')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/BujiaFR8ME.png" alt="BOSCH BUJIA FR8ME" class="product-img">
+                    <h3 class="product-name">BUJIA FR8ME - BOSCH</h3>
+                    <p class="product-desc">Bujía de encendido de alto rendimiento. Específica para ciertos modelos.</p>
+                    <div class="product-quantity-control"><label for="qty-5">Cantidad:</label><input type="number" id="qty-5" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIA FR8ME - BOSCH', 'Bujía de encendido de alto rendimiento. Específica para ciertos modelos.', 'qty-5')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/filtro571.png" alt="BOSCH FILTRO DIESEL 571" class="product-img">
+                    <h3 class="product-name">FILTRO DE PETROLEO 571 - BOSCH</h3>
+                    <p class="product-desc">Filtro de combustible (diésel) referencia 571.</p>
+                    <div class="product-quantity-control"><label for="qty-6">Cantidad:</label><input type="number" id="qty-6" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE PETROLEO 571 - BOSCH', 'Filtro de combustible (diésel) referencia 571.', 'qty-6')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/bujiaW8DC.png" alt="BOSCH BUJIA W8DC" class="product-img">
+                    <h3 class="product-name">BUJIA W8DC - BOSCH</h3>
+                    <p class="product-desc">Bujía de encendido clásica. Aplicación en vehículos antiguos o carburados.</p>
+                    <div class="product-quantity-control"><label for="qty-7">Cantidad:</label><input type="number" id="qty-7" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIA W8DC - BOSCH', 'Bujía de encendido clásica. Aplicación en vehículos antiguos o carburados.', 'qty-7')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/bujiaK7RTC.png" alt="BOSCH BUJIA K7RTC" class="product-img">
+                    <h3 class="product-name">BUJIA K7RTC - BOSCH</h3>
+                    <p class="product-desc">Bujía de encendido de cobre y níquel.</p>
+                    <div class="product-quantity-control"><label for="qty-8">Cantidad:</label><input type="number" id="qty-8" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIA K7RTC - BOSCH', 'Bujía de encendido de cobre y níquel.', 'qty-8')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/bujiaFR8HDC.png" alt="BOSCH BUJIA FR8HDC" class="product-img">
+                    <h3 class="product-name">BUJIA FR8HDC - BOSCH</h3>
+                    <p class="product-desc">Bujía de encendido con electrodo de platino/doble platino.</p>
+                    <div class="product-quantity-control"><label for="qty-9">Cantidad:</label><input type="number" id="qty-9" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIA FR8HDC - BOSCH', 'Bujía de encendido con electrodo de platino/doble platino.', 'qty-9')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/bujia FR784EL.png" alt="BOSCH BUJIA FR784EL" class="product-img">
+                    <h3 class="product-name">BUJIA FR784EL - BOSCH</h3>
+                    <p class="product-desc">Bujía de encendido Super Plus. Resistente a la corrosión.</p>
+                    <div class="product-quantity-control"><label for="qty-10">Cantidad:</label><input type="number" id="qty-10" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIA FR784EL - BOSCH', 'Bujía de encendido Super Plus. Resistente a la corrosión.', 'qty-10')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/CLAXONPLATILLODOBLE12V-24V.png" alt="BOSCH CLAXON PLATILLO" class="product-img">
+                    <h3 class="product-name">CLAXON PLATILLO DOBLE - BOSCH</h3>
+                    <p class="product-desc">Bocina tipo platillo doble tono 12V/24V.</p>
+                    <div class="product-quantity-control"><label for="qty-11">Cantidad:</label><input type="number" id="qty-11" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('CLAXON PLATILLO DOBLE - BOSCH', 'Bocina tipo platillo doble tono 12V/24V.', 'qty-11')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/CLAXON CARACOL 12V.png" alt="BOSCH CLAXON CARACOL" class="product-img">
+                    <h3 class="product-name">CLAXON CARACOL 12V - BOSCH</h3>
+                    <p class="product-desc">Bocina tipo caracol, sonido potente, 12V.</p>
+                    <div class="product-quantity-control"><label for="qty-12">Cantidad:</label><input type="number" id="qty-12" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('CLAXON CARACOL 12V - BOSCH', 'Bocina tipo caracol, sonido potente, 12V.', 'qty-12')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/FILTROACEITE LF80.png" alt="BOSCH FILTRO ACEITE LF80" class="product-img">
+                    <h3 class="product-name">FILTRO DE ACEITE LF80 - BOSCH</h3>
+                    <p class="product-desc">Filtro de aceite referencia LF80. Larga vida y alta pureza.</p>
+                    <div class="product-quantity-control"><label for="qty-13">Cantidad:</label><input type="number" id="qty-13" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE ACEITE LF80 - BOSCH', 'Filtro de aceite referencia LF80. Larga vida y alta pureza.', 'qty-13')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="bosch">
+                    <img src="/Productos/FILTROACEITE LF3001.png" alt="BOSCH FILTRO ACEITE LF3001" class="product-img">
+                    <h3 class="product-name">FILTRO DE ACEITE LF3001 - BOSCH</h3>
+                    <p class="product-desc">Filtro de aceite referencia LF3001. Máxima protección.</p>
+                    <div class="product-quantity-control"><label for="qty-14">Cantidad:</label><input type="number" id="qty-14" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE ACEITE LF3001 - BOSCH', 'Filtro de aceite referencia LF3001. Máxima protección.', 'qty-14')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="lys">
+                    <img src="/Productos/filtroaireAFL21050 LYS.png" alt="LYS FILTRO AIRE AFL21050" class="product-img">
+                    <h3 class="product-name">FILTRO DE AIRE AFL21050 - LYS</h3>
+                    <p class="product-desc">Filtro de aire para motor, referencia AFL21050.</p>
+                    <div class="product-quantity-control"><label for="qty-15">Cantidad:</label><input type="number" id="qty-15" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE AIRE AFL21050 - LYS', 'Filtro de aire para motor, referencia AFL21050.', 'qty-15')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="lys">
+                    <img src="/Productos/filtropetroleo LFP305.png" alt="LYS FILTRO DIESEL LFP305" class="product-img">
+                    <h3 class="product-name">FILTRO DE PETROLEO LFP305 - LYS</h3>
+                    <p class="product-desc">Filtro de combustible (diésel), referencia LFP305.</p>
+                    <div class="product-quantity-control"><label for="qty-16">Cantidad:</label><input type="number" id="qty-16" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE PETROLEO LFP305 - LYS', 'Filtro de combustible (diésel), referencia LFP305.', 'qty-16')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="lys">
+                    <img src="/Productos/FILTRO ACEITE - LYS.png" alt="LYS FILTRO ACEITE" class="product-img">
+                    <h3 class="product-name">FILTRO DE ACEITE Genérico - LYS</h3>
+                    <p class="product-desc">Filtro de aceite para diversas aplicaciones. Genérico de LYS.</p>
+                    <div class="product-quantity-control"><label for="qty-17">Cantidad:</label><input type="number" id="qty-17" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE ACEITE Genérico - LYS', 'Filtro de aceite para diversas aplicaciones. Genérico de LYS.', 'qty-17')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="vistony">
+                    <img src="/Productos/Refrigerante 50.png" alt="VISTONY REFRIGERANTE" class="product-img">
+                    <h3 class="product-name">REFRIGERANTE 50/50 - VISTONY</h3>
+                    <p class="product-desc">Refrigerante/Anticongelante premezclado 50% Glicol.</p>
+                    <div class="product-quantity-control"><label for="qty-18">Cantidad:</label><input type="number" id="qty-18" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('REFRIGERANTE 50/50 - VISTONY', 'Refrigerante/Anticongelante premezclado 50% Glicol.', 'qty-18')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="victor-reinz">
+                    <img src="/Productos/siliconaVREINZ.png" alt="SILICONA VICTOR REINZ" class="product-img">
+                    <h3 class="product-name">SILICONA para Empaques - VICTOR REINZ</h3>
+                    <p class="product-desc">Sellador de silicona para juntas y empaques de motor.</p>
+                    <div class="product-quantity-control"><label for="qty-19">Cantidad:</label><input type="number" id="qty-19" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('SILICONA para Empaques - VICTOR REINZ', 'Sellador de silicona para juntas y empaques de motor.', 'qty-19')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="best">
+                    <img src="/Productos/BOBINABESTE.png" alt="BEST BOBINA BOB054" class="product-img">
+                    <h3 class="product-name">BOBINA BOB054 - BEST</h3>
+                    <p class="product-desc">Bobina de encendido referencia BOB054. Alta calidad.</p>
+                    <div class="product-quantity-control"><label for="qty-20">Cantidad:</label><input type="number" id="qty-20" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BOBINA BOB054 - BEST', 'Bobina de encendido referencia BOB054. Alta calidad.', 'qty-20')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="ngk">
+                    <img src="/Productos/BUJIAS NGK.png" alt="NGK BUJIAS" class="product-img">
+                    <h3 class="product-name">BUJIAS (Varias Referencias) - NGK</h3>
+                    <p class="product-desc">Amplia gama de bujías NGK (Cobre, Platino, Iridio).</p>
+                    <div class="product-quantity-control"><label for="qty-21">Cantidad:</label><input type="number" id="qty-21" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIAS (Varias Referencias) - NGK', 'Amplia gama de bujías NGK (Cobre, Platino, Iridio).', 'qty-21')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="narva">
+                    <span class="offer-badge">Nuevo</span>
+                    <img src="/Productos/focoNARVA 48328.png" alt="FOCO NARVA 48328" class="product-img">
+                    <h3 class="product-name">FOCO 48328 - NARVA</h3>
+                    <p class="product-desc">Foco de alta duración referencia 48328.</p>
+                    <div class="product-quantity-control"><label for="qty-22">Cantidad:</label><input type="number" id="qty-22" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO 48328 - NARVA', 'Foco de alta duración referencia 48328.', 'qty-22')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="narva">
+                    <img src="/Productos/FOCOS NARVA.png" alt="FOCOS NARVA VARIOS" class="product-img">
+                    <h3 class="product-name">FOCOS (Varias Referencias) - NARVA</h3>
+                    <p class="product-desc">Bombillos NARVA para luces principales, posición y señalización.</p>
+                    <div class="product-quantity-control"><label for="qty-23">Cantidad:</label><input type="number" id="qty-23" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCOS (Varias Referencias) - NARVA', 'Bombillos NARVA para luces principales, posición y señalización.', 'qty-23')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="abro">
+                    <img src="/Productos/SILICONA EMPAQUE ABRO.png" alt="ABRO SILICONA EMPAQUE" class="product-img">
+                    <h3 class="product-name">SILICONA para Empaques - ABRO</h3>
+                    <p class="product-desc">Sellador de silicona RTV. Color y resistencia a la temperatura varían.</p>
+                    <div class="product-quantity-control"><label for="qty-24">Cantidad:</label><input type="number" id="qty-24" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('SILICONA para Empaques - ABRO', 'Sellador de silicona RTV. Color y resistencia a la temperatura varían.', 'qty-24')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="abro">
+                    <img src="/Productos/LIMPIA TAPIX ABRO.png" alt="ABRO LIMPIA TAPIZ" class="product-img">
+                    <h3 class="product-name">LIMPIA TAPIZ y Alfombras - ABRO</h3>
+                    <p class="product-desc">Espuma limpiadora para interiores de vehículos.</p>
+                    <div class="product-quantity-control"><label for="qty-25">Cantidad:</label><input type="number" id="qty-25" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('LIMPIA TAPIZ y Alfombras - ABRO', 'Espuma limpiadora para interiores de vehículos.', 'qty-25')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="abro">
+                    <img src="/Productos/EPOXICO ABRO.png" alt="ABRO EPOXICO" class="product-img">
+                    <h3 class="product-name">PEGAMENTO EPOXICO - ABRO</h3>
+                    <p class="product-desc">Adhesivo de dos componentes, reparación de metal y plástico.</p>
+                    <div class="product-quantity-control"><label for="qty-26">Cantidad:</label><input type="number" id="qty-26" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('PEGAMENTO EPOXICO - ABRO', 'Adhesivo de dos componentes, reparación de metal y plástico.', 'qty-26')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="taiwan">
+                    <img src="/Productos/PORTAFUSIBLEPESADO - TAIWAN CARSHOP.png" alt="PORTAFUSIL PESADO" class="product-img">
+                    <h3 class="product-name">PORTAFUSIL PESADO - TAIWAN CARSHOP</h3>
+                    <p class="product-desc">Base de fusible reforzada para alta capacidad (Heavy Duty).</p>
+                    <div class="product-quantity-control"><label for="qty-27">Cantidad:</label><input type="number" id="qty-27" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('PORTAFUSIL PESADO - TAIWAN CARSHOP', 'Base de fusible reforzada para alta capacidad (Heavy Duty).', 'qty-27')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="taiwan">
+                    <img src="/Productos/SOCKET H4 - TAIWAN CARSHOP.png" alt="SOCKET H4" class="product-img">
+                    <h3 class="product-name">SOCKET H4 para Foco - TAIWAN CARSHOP</h3>
+                    <p class="product-desc">Conector de cerámica o baquelita para focos H4.</p>
+                    <div class="product-quantity-control"><label for="qty-28">Cantidad:</label><input type="number" id="qty-28" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('SOCKET H4 para Foco - TAIWAN CARSHOP', 'Conector de cerámica o baquelita para focos H4.', 'qty-28')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="taiwan">
+                    <img src="/Productos/SOCKET H7 - TAIWAN CARSHO.png" alt="SOCKET H7" class="product-img">
+                    <h3 class="product-name">SOCKET H7 para Foco - TAIWAN CARSHOP</h3>
+                    <p class="product-desc">Conector de cerámica o baquelita para focos H7.</p>
+                    <div class="product-quantity-control"><label for="qty-29">Cantidad:</label><input type="number" id="qty-29" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('SOCKET H7 para Foco - TAIWAN CARSHOP', 'Conector de cerámica o baquelita para focos H7.', 'qty-29')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="taiwan">
+                    <img src="/Productos/SOCKET FE RELAY 5 PINES - TAIWAN CHARSHOP.png" alt="SOCKET RELAY 5 PINES" class="product-img">
+                    <h3 class="product-name">SOCKET para RELAY 5 PINES - TAIWAN CARSHOP</h3>
+                    <p class="product-desc">Base para relé universal de 5 puntas.</p>
+                    <div class="product-quantity-control"><label for="qty-30">Cantidad:</label><input type="number" id="qty-30" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('SOCKET para RELAY 5 PINES - TAIWAN CARSHOP', 'Base para relé universal de 5 puntas.', 'qty-30')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="koshiwa">
+                    <img src="/Productos/relojKOSHIWA.png" alt="RELOJ KOSHIWA" class="product-img">
+                    <h3 class="product-name">RELOJ MECANICO TEMPERATURA - KOSHIWA</h3>
+                    <p class="product-desc">Indicador de temperatura del motor con sensor mecánico.</p>
+                    <div class="product-quantity-control"><label for="qty-31">Cantidad:</label><input type="number" id="qty-31" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('RELOJ MECANICO TEMPERATURA - KOSHIWA', 'Indicador de temperatura del motor con sensor mecánico.', 'qty-31')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+                
+                <div class="offer-card" data-marca="susuki">
+                    <img src="/Productos/RELOJTEMPSUSUKI.png" alt="RELOJ SUSUKI" class="product-img">
+                    <h3 class="product-name">RELOJ DE TEMPERATURA - SUSUKI (Genérico)</h3>
+                    <p class="product-desc">Indicador de temperatura compatible con vehículos Suzuki.</p>
+                    <div class="product-quantity-control"><label for="qty-32">Cantidad:</label><input type="number" id="qty-32" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('RELOJ DE TEMPERATURA - SUSUKI (Genérico)', 'Indicador de temperatura compatible con vehículos Suzuki.', 'qty-32')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/bombagasolina.png" alt="Bomba Gasolina Total Injection" class="product-img">
+                    <h3 class="product-name">Bomba de Gasolina Exterior - Total Injection</h3>
+                    <p class="product-desc">Bomba universal externa para sistemas de inyección de gasolina.</p>
+                    <div class="product-quantity-control"><label for="qty-33">Cantidad:</label><input type="number" id="qty-33" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('Bomba de Gasolina Exterior - Total Injection', 'Bomba universal externa para sistemas de inyección de gasolina.', 'qty-33')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/relaydecarga.png" alt="RELAY DE CARGA UNIVERSAL" class="product-img">
+                    <h3 class="product-name">RELAY DE CARGA UNIVERSAL - USAPART</h3>
+                    <p class="product-desc">Relé universal de carga (4 o 5 pines).</p>
+                    <div class="product-quantity-control"><label for="qty-34">Cantidad:</label><input type="number" id="qty-34" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('RELAY DE CARGA UNIVERSAL - USAPART', 'Relé universal de carga (4 o 5 pines).', 'qty-34')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/flasherTico.png" alt="FLASHER DE TICO" class="product-img">
+                    <h3 class="product-name">FLASHER de Intermitentes - DAEWOO TICO</h3>
+                    <p class="product-desc">Flasher o relé intermitente para modelo Tico.</p>
+                    <div class="product-quantity-control"><label for="qty-35">Cantidad:</label><input type="number" id="qty-35" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FLASHER de Intermitentes - DAEWOO TICO', 'Flasher o relé intermitente para modelo Tico.', 'qty-35')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/filtrogasometalico.png" alt="FILTRO GASOLINA UNIVERSAL" class="product-img">
+                    <h3 class="product-name">FILTRO DE GASOLINA UNIVERSAL - METALICO</h3>
+                    <p class="product-desc">Filtro de combustible universal con carcasa metálica.</p>
+                    <div class="product-quantity-control"><label for="qty-36">Cantidad:</label><input type="number" id="qty-36" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE GASOLINA UNIVERSAL - METALICO', 'Filtro de combustible universal con carcasa metálica.', 'qty-36')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/bujiahyundaioriginal.png" alt="BUJIA HYUNDAI ORIGINAL" class="product-img">
+                    <h3 class="product-name">BUJIA - HYUNDAI ORIGINAL</h3>
+                    <p class="product-desc">Bujía de encendido original para vehículos Hyundai.</p>
+                    <div class="product-quantity-control"><label for="qty-37">Cantidad:</label><input type="number" id="qty-37" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BUJIA - HYUNDAI ORIGINAL', 'Bujía de encendido original para vehículos Hyundai.', 'qty-37')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/RELOJTEMP2MT FD.png" alt="RELOJ TEMPERATURA 2MT FD" class="product-img">
+                    <h3 class="product-name">RELOJ DE TEMPERATURA 2MT - FD</h3>
+                    <p class="product-desc">Indicador de temperatura 2 metros de longitud. Marca FD.</p>
+                    <div class="product-quantity-control"><label for="qty-38">Cantidad:</label><input type="number" id="qty-38" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('RELOJ DE TEMPERATURA 2MT - FD', 'Indicador de temperatura 2 metros de longitud. Marca FD.', 'qty-38')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCO LED LUPA.png" alt="FOCO LED LUPA" class="product-img">
+                    <h3 class="product-name">FOCO LED LUPA (Varias Aplicaciones)</h3>
+                    <p class="product-desc">Foco LED tipo proyector (lupa). Luz de reversa o direccional.</p>
+                    <div class="product-quantity-control"><label for="qty-39">Cantidad:</label><input type="number" id="qty-39" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED LUPA (Varias Aplicaciones)', 'Foco LED tipo proyector (lupa). Luz de reversa o direccional.', 'qty-39')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCOLED3CARAS S6PROMAX.png" alt="FOCO LED 3 CARAS S6PROMAX" class="product-img">
+                    <h3 class="product-name">FOCO LED 3 CARAS S6PROMAX (H4/H7)</h3>
+                    <p class="product-desc">Kit de luces LED S6 Pro Max con 3 lados de chip.</p>
+                    <div class="product-quantity-control"><label for="qty-40">Cantidad:</label><input type="number" id="qty-40" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED 3 CARAS S6PROMAX (H4/H7)', 'Kit de luces LED S6 Pro Max con 3 lados de chip.', 'qty-40')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCOLED4CARAS S6PROMAX.png" alt="FOCO LED 4 CARAS S6PROMAX" class="product-img">
+                    <h3 class="product-name">FOCO LED 4 CARAS S6PROMAX (H4/H7)</h3>
+                    <p class="product-desc">Kit de luces LED S6 Pro Max con 4 lados de chip. Máxima iluminación.</p>
+                    <div class="product-quantity-control"><label for="qty-41">Cantidad:</label><input type="number" id="qty-41" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED 4 CARAS S6PROMAX (H4/H7)', 'Kit de luces LED S6 Pro Max con 4 lados de chip. Máxima iluminación.', 'qty-41')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/relaydecarga.png" alt="FD RELAY DE CARGA" class="product-img">
+                    <h3 class="product-name">RELAY DE CARGA - FD (4 o 5 Pines)</h3>
+                    <p class="product-desc">Relé de carga de la marca FD. 12V / 24V.</p>
+                    <div class="product-quantity-control"><label for="qty-42">Cantidad:</label><input type="number" id="qty-42" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('RELAY DE CARGA - FD (4 o 5 Pines)', 'Relé de carga de la marca FD. 12V / 24V.', 'qty-42')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/BARRASLED 52CM-60CM DUALES.png" alt="BARRAS LED DUALES" class="product-img">
+                    <h3 class="product-name">BARRAS LED 52CM/60CM - DUALES (Ámbar/Blanco)</h3>
+                    <p class="product-desc">Barras LED auxiliares de doble color (52cm o 60cm).</p>
+                    <div class="product-quantity-control"><label for="qty-43">Cantidad:</label><input type="number" id="qty-43" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('BARRAS LED 52CM/60CM - DUALES (Ámbar/Blanco)', 'Barras LED auxiliares de doble color (52cm o 60cm).', 'qty-43')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/TAPACOMBUSTIBLEML.png" alt="TAPA COMBUSTIBLE MILIMETRADA" class="product-img">
+                    <h3 class="product-name">TAPA DE COMBUSTIBLE - MILIMETRADA (Con Llave)</h3>
+                    <p class="product-desc">Tapa de tanque de combustible con sistema de cierre de seguridad.</p>
+                    <div class="product-quantity-control"><label for="qty-44">Cantidad:</label><input type="number" id="qty-44" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('TAPA DE COMBUSTIBLE - MILIMETRADA (Con Llave)', 'Tapa de tanque de combustible con sistema de cierre de seguridad.', 'qty-44')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/TAPACOMBUSTIBLESLL.png" alt="TAPA COMBUSTIBLE ROSCA S/LLAVE" class="product-img">
+                    <h3 class="product-name">TAPA COMBUSTIBLE CON ROSCA - S/LLAVE</h3>
+                    <p class="product-desc">Tapa de tanque de combustible de rosca universal sin cerradura.</p>
+                    <div class="product-quantity-control"><label for="qty-45">Cantidad:</label><input type="number" id="qty-45" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('TAPA COMBUSTIBLE CON ROSCA - S/LLAVE', 'Tapa de tanque de combustible de rosca universal sin cerradura.', 'qty-45')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/TAPACOMBUSTIBLECLL.png" alt="TAPA COMBUSTIBLE ROSCA C/LLAVE" class="product-img">
+                    <h3 class="product-name">TAPA COMBUSTIBLE CON ROSCA - C/LLAVE</h3>
+                    <p class="product-desc">Tapa de tanque de combustible de rosca universal con cerradura.</p>
+                    <div class="product-quantity-control"><label for="qty-46">Cantidad:</label><input type="number" id="qty-46" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('TAPA COMBUSTIBLE CON ROSCA - C/LLAVE', 'Tapa de tanque de combustible de rosca universal con cerradura.', 'qty-46')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/FILTROACEITE 260 IMPORTADO.png" alt="FILTRO ACEITE 260 IMPORTADO" class="product-img">
+                    <h3 class="product-name">FILTRO DE ACEITE 260 - IMPORTADO</h3>
+                    <p class="product-desc">Filtro de aceite referencia 260 (Genérico Importado).</p>
+                    <div class="product-quantity-control"><label for="qty-47">Cantidad:</label><input type="number" id="qty-47" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE ACEITE 260 - IMPORTADO', 'Filtro de aceite referencia 260 (Genérico Importado).', 'qty-47')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/FILTROACEITE 3001 IMPORTADO.png" alt="FILTRO ACEITE 3001 IMPORTADO" class="product-img">
+                    <h3 class="product-name">FILTRO DE ACEITE 3001 - IMPORTADO</h3>
+                    <p class="product-desc">Filtro de aceite referencia 3001 (Genérico Importado).</p>
+                    <div class="product-quantity-control"><label for="qty-48">Cantidad:</label><input type="number" id="qty-48" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE ACEITE 3001 - IMPORTADO', 'Filtro de aceite referencia 3001 (Genérico Importado).', 'qty-48')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/FILTROACEITE 3007 IMPORTADO.png" alt="FILTRO ACEITE 3007 IMPORTADO" class="product-img">
+                    <h3 class="product-name">FILTRO DE ACEITE 3007 - IMPORTADO</h3>
+                    <p class="product-desc">Filtro de aceite referencia 3007 (Genérico Importado).</p>
+                    <div class="product-quantity-control"><label for="qty-49">Cantidad:</label><input type="number" id="qty-49" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE ACEITE 3007 - IMPORTADO', 'Filtro de aceite referencia 3007 (Genérico Importado).', 'qty-49')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/FILTRO DE GASOLINA CHEVROLET CHINO.png" alt="FILTRO GASOLINA CHEVROLET CHINO" class="product-img">
+                    <h3 class="product-name">FILTRO DE GASOLINA - CHEVROLET (Alternativo)</h3>
+                    <p class="product-desc">Filtro de combustible compatible con modelos Chevrolet (Alternativo).</p>
+                    <div class="product-quantity-control"><label for="qty-50">Cantidad:</label><input type="number" id="qty-50" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FILTRO DE GASOLINA - CHEVROLET (Alternativo)', 'Filtro de combustible compatible con modelos Chevrolet (Alternativo).', 'qty-50')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="genérico">
+                    <img src="/Productos/SIRENA DE RETRO PESADA 12-24V.png" alt="SIRENA DE RETRO PESADA" class="product-img">
+                    <h3 class="product-name">SIRENA DE RETRO PESADA - 12V/24V</h3>
+                    <p class="product-desc">Alarma de retroceso (pitido) de alto volumen para vehículos pesados.</p>
+                    <div class="product-quantity-control"><label for="qty-51">Cantidad:</label><input type="number" id="qty-51" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('SIRENA DE RETRO PESADA - 12V/24V', 'Alarma de retroceso (pitido) de alto volumen para vehículos pesados.', 'qty-51')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCOS LED T60 DUAL H4.png" alt="FOCOS LED T60 H4 DUAL" class="product-img">
+                    <h3 class="product-name">FOCOS LED T60 DUAL - H4</h3>
+                    <p class="product-desc">Kit LED T60 (Dual Color) en base H4 (alta y baja).</p>
+                    <div class="product-quantity-control"><label for="qty-52">Cantidad:</label><input type="number" id="qty-52" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCOS LED T60 DUAL - H4', 'Kit LED T60 (Dual Color) en base H4 (alta y baja).', 'qty-52')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCO LED T60 H11 DUAL.png" alt="FOCOS LED T60 H11 DUAL" class="product-img">
+                    <h3 class="product-name">FOCOS LED T60 DUAL - H11</h3>
+                    <p class="product-desc">Kit LED T60 (Dual Color) en base H11 (neblineros).</p>
+                    <div class="product-quantity-control"><label for="qty-53">Cantidad:</label><input type="number" id="qty-53" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCOS LED T60 DUAL - H11', 'Kit LED T60 (Dual Color) en base H11 (neblineros).', 'qty-53')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCO LED T60 H7 DUAL.png" alt="FOCO LED T60 H7 DUAL" class="product-img">
+                    <h3 class="product-name">FOCO LED T60 DUAL - H7</h3>
+                    <p class="product-desc">Kit LED T60 (Dual Color) en base H7.</p>
+                    <div class="product-quantity-control"><label for="qty-54">Cantidad:</label><input type="number" id="qty-54" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED T60 DUAL - H7', 'Kit LED T60 (Dual Color) en base H7.', 'qty-54')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCO LED M9 H11.png" alt="FOCO LED M9 H11" class="product-img">
+                    <h3 class="product-name">FOCO LED M9 - H11</h3>
+                    <p class="product-desc">Kit LED M9 de alto brillo en base H11 (neblineros).</p>
+                    <div class="product-quantity-control"><label for="qty-55">Cantidad:</label><input type="number" id="qty-55" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED M9 - H11', 'Kit LED M9 de alto brillo en base H11 (neblineros).', 'qty-55')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCO LED M9 H7.png" alt="FOCO LED M9 H7" class="product-img">
+                    <h3 class="product-name">FOCO LED M9 - H7</h3>
+                    <p class="product-desc">Kit LED M9 de alto brillo en base H7.</p>
+                    <div class="product-quantity-control"><label for="qty-56">Cantidad:</label><input type="number" id="qty-56" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED M9 - H7', 'Kit LED M9 de alto brillo en base H7.', 'qty-56')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                <div class="offer-card" data-marca="LED">
+                    <img src="/Productos/FOCO LED M9 H4.png" alt="FOCO LED M9 H4" class="product-img">
+                    <h3 class="product-name">FOCO LED M9 - H4</h3>
+                    <p class="product-desc">Kit LED M9 de alto brillo en base H4 (alta y baja).</p>
+                    <div class="product-quantity-control"><label for="qty-57">Cantidad:</label><input type="number" id="qty-57" class="product-qty" value="1" min="1" max="99" aria-label="Cantidad"></div>
+                    <button onclick="addToQuotation('FOCO LED M9 - H4', 'Kit LED M9 de alto brillo en base H4 (alta y baja).', 'qty-57')" class="btn-buy-offer">Añadir a Cotización</button>
+                </div>
+
+                </div> 
+        </div>
+    </section>
+
+    <a href="https://wa.me/999428690?text=Hola,%20quisiera%20consultar%20sobre%20productos%20de%20su%20catálogo." 
+        target="_blank" 
+        class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="main-footer">
+        <div class="footer-content container">
+            
+            <div class="footer-section footer-about">
+                <h4>Sobre Nosotros</h4>
+                <p>Tu proveedor de confianza para repuestos de alto rendimiento. Calidad y velocidad garantizadas.</p>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo Completo</a></li>
+                    <li><a href="ofertas.html">Ofertas Especiales</a></li>
+                    <li><a href="politicas.html">Políticas de Devolución</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-contact">
+                <h4>Contáctanos</h4>
+                <p>Email: <span class="contact-info">FABRIISAAUTOMOTRIZ@GMAIL.COM</span></p>
+                <p>Teléfono: <span class="contact-info">999 428 690</span></p>
+                <p>Horario: Lun - Vie, 9:00 - 18:00</p>
+            </div>
+
+            <div class="footer-section footer-social">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; FABRIISA AUTOMOTRIZ. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script> 
+</body>
+</html>

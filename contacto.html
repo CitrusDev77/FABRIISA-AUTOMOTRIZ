@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y Cotizaciones | FABRIISA AUTOMOTRIZ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ----------------------------------- */
+        /* ESTILOS ESPECÍFICOS DE LA PÁGINA DE CONTACTO */
+        /* ----------------------------------- */
+
+        .contact-section {
+            padding: 60px 20px;
+            background-color: var(--color-fondo-principal); 
+        }
+
+        /* Cuadrícula para la distribución de la información y el formulario */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Columna de info (1 parte), Columna de form (2 partes) */
+            gap: 40px;
+            align-items: flex-start;
+            padding: 20px;
+            max-width: 1200px; /* Asegura un ancho máximo */
+            margin: 0 auto; /* Centra la cuadrícula */
+        }
+
+        /* Bloque de Información de Contacto */
+        .contact-info-block {
+            /* Hereda estilos de .main-content-card: fondo oscuro, borde, sombra */
+            padding: 30px;
+            border: 1px solid var(--color-rojo-principal); /* Borde rojo sutil */
+            background-color: var(--color-fondo-secundario); /* Usar un color de fondo si existe */
+            border-radius: 8px; /* Opcional: para que se vea como tarjeta */
+        }
+
+        .contact-info-block h3 {
+            color: var(--color-rojo-principal);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-left: 4px solid var(--color-plata-detalles); /* Detalle plata */
+            padding-left: 10px;
+        }
+        
+        /* Aseguramos que la info en el bloque de contacto tenga un buen estilo */
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--color-plata-detalles);
+        }
+        
+        .info-item i {
+            margin-right: 10px;
+            color: var(--color-rojo-principal);
+            font-size: 1.2rem;
+            width: 25px; /* Para alinear el texto */
+        }
+
+        .map-placeholder {
+            margin-top: 25px;
+            border: 1px solid var(--color-gris-oscuro);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        /* ----------------------------------- */
+        /* ESTILOS DEL FORMULARIO (.contact-form) */
+        /* ----------------------------------- */
+        .contact-form-block {
+             /* Hereda estilos de .main-content-card */
+            padding: 30px;
+            background-color: var(--color-fondo-secundario);
+            border-radius: 8px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Contenedor de cada campo para espaciado consistente */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Estilos de inputs y labels (Mantenidos de tu CSS) */
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--color-texto-principal);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--color-gris-oscuro);
+            border-radius: 4px;
+            background-color: #1a1a1a; 
+            color: var(--color-texto-principal); 
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--color-rojo-principal);
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 10, 10, 0.7); 
+        }
+
+        /* NUEVOS ESTILOS PARA LA LISTA DE COTIZACIÓN */
+        .quotation-preview {
+            background-color: #2a2a2a; /* Fondo ligeramente más claro que el formulario */
+            border: 1px dashed var(--color-rojo-principal);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+
+        .quotation-preview h3 {
+            color: var(--color-rojo-principal);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 10, 10, 0.3);
+            padding-bottom: 5px;
+            font-size: 1.2rem;
+            border-left: none; /* Quitamos el borde izquierdo si hay uno */
+        }
+
+        .quotation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+        }
+        
+        .quotation-item span {
+            color: var(--color-texto-principal);
+        }
+
+        .quotation-item:last-child {
+            border-bottom: none;
+        }
+
+        .btn-remove-item {
+            background: none;
+            border: none;
+            color: var(--color-plata-detalles);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .btn-remove-item:hover {
+            color: var(--color-rojo-principal);
+        }
+
+        /* --- Responsive para Contacto --- */
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr; /* Una sola columna en móvil */
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="page-contacto"> <header class="main-header">
+        <nav class="main-nav container">
+            <h1 class="logo">
+                <a href="index.html">
+                    <img src="/recursos/logo2.png" alt="Logo de Tu Marca Repuestos" class="logo-img">
+                </a>
+            </h1>
+            <ul class="nav-links">
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="ofertas.html" class="nav-link-red">OFERTAS</a></li>
+                <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+                <li><a href="contacto.html" class="nav-link-active">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <div class="contact-grid">
+            
+            <div class="contact-info-block">
+                <h3>Información de Contacto</h3>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>Email: <span class="contact-info">FABRIISAAUTOMOTRIZ@GMAIL.COM</span></p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <p>Teléfono: <span class="contact-info">999428690</span></p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Ubicación: Av. Los Libertadores 1234, Lima</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Horario: Lunes a Viernes, 9:00 - 18:00</p>
+                </div>
+                <div class="map-placeholder">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15610.123456789!2d-77.0345678!3d-12.0456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5f87b3267d3%3A0x6789abcd01234567!2sLima%2C%20Peru!5e0!3m2!1sen!2s!4v1678888888888!5m2!1sen!2s" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="contact-form-block">
+                <h2 class="section-title text-red">Solicitud de Cotización</h2>
+                <p style="color: var(--color-plata-detalles); font-size: 0.95rem;">
+                    Revisa tu lista de productos antes de enviar la solicitud. Puedes eliminar ítems si es necesario.
+                </p>
+
+                <div class="form-group quotation-preview">
+                    <h3>Productos Seleccionados a Cotizar:</h3>
+                    <div id="quotation-list-container">
+                        <p class="text-red">Cargando lista de productos...</p>
+                    </div>
+                </div>
+
+                <form action="https://formspree.io/f/mzzjvvzy" method="POST" class="contact-form" onsubmit="clearQuotation()">
+                    
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo:</label>
+                        <input type="text" id="nombre" name="Nombre" placeholder="Tu Nombre Completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico:</label>
+                        <input type="email" id="email" name="Email" placeholder="Tu Correo Electrónico" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" name="Telefono" placeholder="Tu Número de Teléfono" pattern="[0-9]{9}" title="Debe contener 9 dígitos numéricos.">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message_adicional">Comentarios y Datos del Vehículo:</label>
+                        <textarea id="message_adicional" name="Mensaje_Adicional" rows="3" placeholder="Marca, modelo, año del vehículo y cualquier detalle adicional."></textarea>
+                    </div>
+                    
+                    <textarea id="quotation-products" name="Lista_de_Cotizacion" style="display: none;"></textarea>
+
+                    <input type="hidden" name="_subject" value="Nueva Solicitud de Cotización Web">
+
+                    <button type="submit" class="btn-buy-offer" style="margin-top: 10px;">
+                        <i class="fas fa-paper-plane"></i> Enviar Solicitud de Cotización
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/999428690?text=Hola,%20necesito%20ayuda%20para%20encontrar%20un%20repuesto." 
+        target="_blank" 
+        class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="main-footer">
+        <div class="footer-content container">
+            
+            <div class="footer-section footer-about">
+                <h4>Sobre Nosotros</h4>
+                <p>Tu proveedor de confianza para repuestos de alto rendimiento. Calidad y velocidad garantizadas.</p>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo Completo</a></li>
+                    <li><a href="ofertas.html">Ofertas Especiales</a></li>
+                    <li><a href="politicas.html">Políticas de Devolución</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-contact">
+                <h4>Contáctanos</h4>
+                <p>Email: <span class="contact-info">FABRIISAAUTOMOTRIZ@GMAIL.COM</span></p>
+                <p>Teléfono: <span class="contact-info">999428690</span></p>
+                <p>Horario: Lun - Vie, 9:00 - 18:00</p>
+            </div>
+
+            <div class="footer-section footer-social">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; FABRIISA AUTOMOTRIZ. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

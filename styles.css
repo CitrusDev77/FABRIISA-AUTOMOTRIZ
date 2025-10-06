@@ -1,0 +1,674 @@
+/* =================================================================
+   BASE Y VARIABLES (Paleta de Alto Contraste)
+   ================================================================= */
+:root {
+    /* Paleta de Colores: Negro (Fondo), Rojo (Acento), Blanco (Claro), Plata (Detalle) */
+    --color-fondo-principal: #0C0C0C; /* Negro casi puro, muy oscuro para el fondo */
+    --color-texto-principal: #FFFFFF; /* Blanco para el texto principal */
+    --color-rojo-principal: #FF0A0A; /* ROJO FUEGO: Acento principal, muy llamativo */
+    --color-plata-detalles: #CCCCCC; /* Gris claro/Plata para detalles y texto secundario */
+    --color-gris-oscuro: #333333; /* Para bordes, fondos de tarjetas y sombras sutiles */
+    --color-rojo-hover: #CC0000; /* Tono de rojo más oscuro para efecto hover */
+    --color-verde-whatsapp: #25D366; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif; 
+}
+
+body {
+    background-color: var(--color-fondo-principal); 
+    color: var(--color-texto-principal); 
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ----------------------------------- */
+/* HEADER Y NAVEGACIÓN (GLOBAL) */
+/* ----------------------------------- */
+.main-header {
+    background-color: var(--color-fondo-principal); 
+    color: var(--color-texto-principal);
+    position: sticky; /* Sticky para que se pegue al hacer scroll */
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--color-rojo-principal); 
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px; 
+    height: 80px; 
+}
+
+.logo-img {
+    height: 180px; 
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    color: var(--color-plata-detalles); 
+    text-decoration: none;
+    padding: 0 15px; 
+    transition: color 0.3s;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-links li a:hover,
+.nav-link-active {
+    color: var(--color-rojo-principal); 
+}
+
+.nav-link-red {
+    border: 1px solid var(--color-rojo-principal);
+    padding: 5px 15px !important;
+    border-radius: 4px;
+    color: var(--color-rojo-principal);
+}
+.nav-link-red:hover {
+    background-color: var(--color-rojo-principal); 
+    color: var(--color-texto-principal) !important; 
+}
+
+
+/* ----------------------------------- */
+/* ESTILOS GLOBALES DE SECCIONES */
+/* ----------------------------------- */
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 2.5rem; 
+    color: var(--color-texto-principal); 
+    z-index: 3;
+}
+.text-red {
+    color: var(--color-rojo-principal); 
+}
+
+/* ---------------------------------------------------------------------
+   CLASE DE TARJETA PRINCIPAL REUTILIZABLE (MAIN-CONTENT-CARD)
+   --------------------------------------------------------------------- */
+.main-content-card {
+    z-index: 3;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.7); 
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); 
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--color-gris-oscuro); 
+    
+    width: 90%;
+    max-width: 1000px;
+    /* Aseguramos que no tenga margen superior/inferior aquí */
+    margin: 0 auto; 
+}
+
+.main-content-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 40px rgba(255, 10, 10, 0.8); 
+}
+
+/* ----------------------------------- */
+/* SECCIÓN DE VENTAJAS Y CTA (features-section - index.html y quienes somos) */
+/* ----------------------------------- */
+.features-section {
+    /* CORRECCIÓN INDEX.HTML / QUIENES SOMOS: padding-bottom grande para separar del footer */
+    padding: 80px 20px 100px; 
+}
+
+.features-grid {
+    display: grid;
+    /* Esto mantiene las tarjetas horizontales (300px min.) para Misión, Visión, etc. */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.feature-card i {
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: var(--color-texto-principal);
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.feature-card p {
+    color: var(--color-plata-detalles);
+}
+
+
+/* ---------------------------------------------------------------------
+   SECCIÓN PRINCIPAL: MARCAS COMO HERO (index.html)
+   --------------------------------------------------------------------- */
+.hero-brands-section {
+    height: calc(100vh - 80px); 
+    background-color: var(--color-fondo-principal); 
+    background-image: url('/recursos/Portadared.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    padding: 60px 20px; 
+}
+
+/* OVERLAY OSCURO */
+.hero-brands-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); 
+    z-index: 2;
+}
+
+.hero-brands-section .container {
+    z-index: 3;
+}
+
+.hero-brands-section .section-title {
+    color: var(--color-texto-principal); 
+}
+
+/* CUADRÍCULA DE MARCAS (Logos) */
+.brand-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 25px; 
+    padding-top: 50px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ESTILOS DE LOGO DENTRO DE LA CUADRÍCULA */
+.brand-card {
+    padding: 20px; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    height: 170px; 
+    transition: none; 
+}
+
+.brand-card:hover {
+    transform: none; 
+    box-shadow: none;
+}
+
+.brand-card img {
+    height: 80px; 
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(250%); 
+    opacity: 0.9; 
+    transition: opacity 0.3s, filter 0.3s;
+}
+
+.brand-card:hover img {
+    filter: grayscale(0%) brightness(100%); 
+    opacity: 1;
+}
+
+
+/* ----------------------------------- */
+/* PÁGINA DE CATÁLOGO (CORRECCIÓN DE ESPACIOS) */
+/* ----------------------------------- */
+
+.catalogo-section {
+    /* CORRECCIÓN CATALOGO: Soluciona el solapamiento con el navbar stickey (80px + espacio) */
+    padding-top: 110px; 
+    /* Soluciona el solapamiento con el footer */
+    padding-bottom: 80px; 
+    background-color: var(--color-fondo-principal);
+    width: 100%;
+}
+
+
+/* ----------------------------------- */
+/* FILTRO DE MARCAS (CATÁLOGO) */
+/* ----------------------------------- */
+.brand-filter-section {
+    padding: 30px 0 40px; 
+    border-bottom: 1px solid var(--color-gris-oscuro); 
+    margin-bottom: 30px;
+    text-align: center; 
+}
+
+.filter-title {
+    font-size: 1.2rem;
+    color: var(--color-plata-detalles); 
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.filter-controls { 
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 10px; 
+}
+
+.btn-brand-filter {
+    background-color: var(--color-gris-oscuro); 
+    color: var(--color-texto-principal); 
+    padding: 8px 15px;
+    border-radius: 20px; 
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--color-gris-oscuro);
+    cursor: pointer; 
+}
+
+.btn-brand-filter:hover,
+.btn-brand-filter.active {
+    background-color: var(--color-rojo-principal); 
+    color: var(--color-texto-principal); 
+    box-shadow: 0 0 10px rgba(255, 10, 10, 0.5); 
+    border-color: var(--color-rojo-principal);
+}
+
+
+.offer-grid {
+    /* Configuración para 3 productos por fila */
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+    padding: 20px 0;
+}
+
+.offer-card {
+    background-color: var(--color-gris-oscuro); 
+    color: var(--color-texto-principal); 
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); 
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    border: 1px solid var(--color-plata-detalles); 
+}
+
+.offer-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(255, 10, 10, 0.6); 
+}
+
+.offer-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: var(--color-rojo-principal); 
+    color: var(--color-texto-principal);
+    padding: 5px 15px;
+    border-radius: 8px 0 8px 0;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.product-img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-bottom: 1px solid var(--color-gris-oscuro); 
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    color: var(--color-texto-principal);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.product-desc {
+    color: var(--color-plata-detalles); 
+    font-size: 0.95rem;
+    height: 40px; 
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.price-box {
+    margin: 15px 0;
+}
+
+.old-price {
+    color: var(--color-plata-detalles); 
+    text-decoration: line-through;
+    font-size: 1rem;
+}
+
+.new-price {
+    color: var(--color-rojo-principal); 
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.btn-buy-offer {
+    display: block;
+    background-color: var(--color-rojo-principal);
+    color: var(--color-texto-principal); 
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-buy-offer:hover {
+    background-color: var(--color-rojo-hover);
+    transform: translateY(-2px);
+}
+
+.product-quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    margin: 10px 0;
+    padding: 0 5px;
+}
+
+.product-quantity-control label {
+    font-size: 0.9rem;
+    color: var(--color-plata-detalles);
+}
+
+.product-qty {
+    width: 60px; 
+    padding: 5px;
+    text-align: center;
+    border: 1px solid var(--color-gris-oscuro);
+    border-radius: 4px;
+    background-color: #1a1a1a;
+    color: var(--color-texto-principal); 
+    font-size: 1rem;
+}
+
+.product-qty::-webkit-outer-spin-button,
+.product-qty::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ----------------------------------- */
+/* FOOTER (PIE DE PÁGINA) */
+/* ----------------------------------- */
+.main-footer {
+    background-color: #000000; 
+    color: var(--color-plata-detalles); 
+    padding: 60px 40px 20px;
+    border-top: 5px solid var(--color-rojo-principal); 
+    font-size: 0.95rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: var(--color-texto-principal); 
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-left: 3px solid var(--color-rojo-principal); 
+    padding-left: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: var(--color-plata-detalles); 
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: var(--color-rojo-principal);
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+}
+
+.footer-contact .contact-info {
+    color: var(--color-texto-principal); 
+    font-weight: bold;
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    color: var(--color-plata-detalles); 
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--color-rojo-principal);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid var(--color-gris-oscuro);
+    padding-top: 20px;
+    color: var(--color-plata-detalles); 
+    font-size: 0.85rem;
+}
+
+
+/* ----------------------------------- */
+/* ÍCONO FLOTANTE DE WHATSAPP */
+/* ----------------------------------- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: var(--color-verde-whatsapp);
+    color: var(--color-texto-principal);
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    line-height: 60px;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease-in-out, background-color 0.3s;
+    border: 3px solid var(--color-rojo-principal); 
+}
+
+.whatsapp-float:hover {
+    background-color: #20b75a; 
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ----------------------------------- */
+/* Estilos para la lista de cotización (Contacto) */
+/* ----------------------------------- */
+.quotation-preview {
+    background-color: var(--color-gris-oscuro);
+    border: 1px dashed var(--color-rojo-principal);
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.quotation-preview h3 {
+    color: var(--color-rojo-principal);
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 10, 10, 0.3);
+    padding-bottom: 5px;
+}
+
+.quotation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--color-gris-oscuro);
+}
+
+.quotation-item:last-child {
+    border-bottom: none;
+}
+
+.btn-remove-item {
+    background: none;
+    border: none;
+    color: var(--color-plata-detalles);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.btn-remove-item:hover {
+    color: var(--color-rojo-principal);
+}
+
+/* ----------------------------------- */
+/* RESPONSIVE DESIGN */
+/* ----------------------------------- */
+
+/* Ajustes de cuadrícula para pantallas grandes/medianas */
+@media (max-width: 1024px) {
+    .offer-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .main-nav {
+        padding: 20px 30px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+/* Ajustes de cuadrícula y layout para móviles (767px o menos) */
+@media (max-width: 767px) {
+    .offer-grid {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    
+    .main-nav {
+        flex-wrap: wrap;
+        height: auto;
+        justify-content: center;
+        padding: 10px 15px; 
+    }
+
+    .logo-img {
+        height: 40px;
+        margin-bottom: 10px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        padding-top: 10px;
+    }
+    
+    .nav-links li a {
+        font-size: 0.85rem;
+        padding: 0 10px;
+    }
+    
+    .footer-content {
+        gap: 20px;
+    }
+    
+    .brand-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+        gap: 15px;
+    }
+    .brand-card {
+        height: 100px; 
+    }
+    .brand-card img {
+        height: 80px; 
+    }
+    
+    .hero-brands-section {
+        height: auto;
+        min-height: 50vh;
+    }
+    
+    .main-content-card {
+        padding: 20px; 
+        width: 100%; 
+    }
+    
+    .brand-filter-section {
+        padding: 20px 10px 30px;
+        margin-bottom: 20px;
+    }
+    
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+        line-height: 50px;
+    }
+}
